@@ -51,7 +51,7 @@ section:last-of-type{border-bottom:none}
 .sec-head{margin-bottom:26px}
 .sec-head h2{font-size:1.65rem}
 .sec-head p{color:var(--muted);margin-top:8px;max-width:700px}
-.kicker{display:block;color:var(--accent);font-size:.96rem;font-weight:700;margin-bottom:8px}
+.kicker{display:block;color:#f2a7c9;font-size:.96rem;font-weight:700;margin-bottom:8px}
 
 .hero{padding:64px 0 48px}
 .hero h1{font-size:clamp(2.1rem,5vw,2.9rem);margin-bottom:6px}
@@ -218,8 +218,8 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
 <section class="hero" id="top">
   <div class="wrap">
     <h1>Clara Ureche</h1>
-    <p class="role">Electrical and Electronics Engineering, Lancaster University - Embedded systems, FPGA design and AI for electronic design automation.</p>
-    <p class="lede">Undergraduate researcher working with digital hardware, FPGA systems, electronic design automation and machine-learning-assisted hardware design. Current interests include reliable evaluation of AI-generated HDL, hardware verification, machine translation for low-resource conditions and interpretable ML.</p>
+    <p class="role">Electrical and Electronics Engineering, Lancaster University</p>
+    <p class="lede">Undergraduate researcher working with FPGA systems, electronic design automation and machine-learning-assisted hardware design. Current interests include machine translation for low-resource conditions and interpretable ML.</p>
     <div class="hero-links">
       <a class="btn btn-primary" href="#research">Current projects</a>
       <a class="btn btn-ghost" href="#outputs">Blog...</a>
@@ -246,63 +246,48 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
     <div class="sec-head">
       <h2>Current Projects</h2>
     </div>
-        <div class="feature">
-      <span class="date-tag">Sept 2026 – Present</span>
-      <h3>Embedded Continual Learning: Visual Identification on Resource-Constrained Hardware</h3>
-      <p>A research collaboration with Dr. Plamen Angelov and Lancaster University's School of Computing and Communications, investigating adaptive visual identification and deep-learning deployment on embedded automotive hardware.</p>
-      <span class="kicker">Embedded AI, Computer Vision and Continual Learning</span>
-      <p>> Can embedded visual-learning systems identify previously encountered objects and adapt to new visual information while preserving existing knowledge under strict computational constraints?</p>
+     <div class="feature">  
+      <span class="date-tag">Nov 2026 – Present</span>
+      <h3>Training-Free Early Warning and Identification of PV Thermal Faults on a Low-Power Edge Device</h3>
+      <p>ENGR6001 project supervised by Dr. Xiandong Ma. A low power condition monitoring system for photovoltaic modules, running on an NVIDIA Jetson Nano. Flags developing thermal faults, identifies established faults, and adds previously unknown/unseen fault classes without retraining the network.</p>
+      <span class="kicker">Embedded AI, Thermal Imaging and Condition Monitoring</span>
+      <p>> Can a training-free, staged thermal analysis pipeline give useful early warning and reliable identification of developing PV faults (within the processing, memory and energy limits of a low power embedded device)?</p>
       <ul style="list-style-type: square;">
-        <li>NVIDIA Jetson Nano development and prototyping</li>
-        <li>Pre-trained deep-learning feature extraction</li>
-        <li>Feature-vector assignment and similarity-based identification</li>
-        <li>Evaluation across increasing reference-dataset sizes</li>
-        <li>Model complexity, image resolution and batch-processing optimisation</li>
-        <li>Continual learning and catastrophic-forgetting investigation</li>
-        <li>Target deployment platform: Proprietary automotive vision-procession hardware</li>
+        <li>6 stage pipeline: module isolation, RDE density gate, frozen feature extractor (DINOv2 ViT-S/14), prototype classifier, health tracker and local class updating</li>
+        <li>Health states per module across inspections: Normal, Watch, Early warning and Fault</li>
+        <li>Sub-threshold Watch band and CUSUM trend detection on population-normalised anomaly scores</li>
+        <li>New fault classes added from a few labelled examples by running mean update with no backpropagation</li>
+        <li>ONNX TensorRT deployment, with latency, memory and energy measured per stage for both inference and learning</li>
       </ul>
-      <span class="kicker">Research Direction (in progress)</span>
+      <span class="kicker">Research Direction (work in progress)</span>
       <ul style="list-style-type: square;">
-        <li>Developing an image-processing and feature-extraction pipeline, converting visual inputs into numerical representations suitable for vector-based comparison and identification.</li>
-        <li>Investigation of similarity and distance-based methods for matching new observations against increasingly large collections of reference images.</li>
-        <li>Tradeoffs: model complexity, input resolution, identification performance, inference latency, throughput and memory consumption.</li>
-        <li>Continual adaptation to new visual environments while retaining previously acquired information, addressing the problem of catastrophic forgetting.</li>
-        <li>Transition from Jetson Nano prototyping to embedded hardware deployment with emphasis on embedded inference and automotive suitability.</li>
+        <li>Dataset audit: InfraredSolarModules (about 20,000 crops, 12 classes) and PVF-10 (UAV thermal crops, 10 classes). Class balance, label quality, duplication, whether any repeat inspections of the same module exist.</li>
+        <li>Comparison of training-free classifiers (nearest class mean, k-NN, Mahalanobis, prototype based) on accuracy, incremental learning behaviour, compute cost, how smoothly their distances change as a fault develops.</li>
+        <li>Early warning evaluation on constructed progression sequences: lead time before single-image detection, false warning rate, warning stability.</li>
+        <li>Class-incremental, few-shot (1 to 20 examples), cross-dataset, reduced-resolution tests.</li>
       </ul>
-      <p>Scope: Initial development and experimental validation on NVIDIA Jetson Nano, from frozen-model inference and feature-vector comparison towards continual-learning methods. Subsequent hardware deployment and validation dependent on resource and data availability.</p>
-      <p>Research collaboration: Dr. Plamen Angelov, School of Computing and Communications, Lancaster University. Engineering supervision: Dr. Xiandong Ma.</p>
-      <p>Current status: implementation and investigation of vector-based visual identification</p>
       <div class="link-row">
-        <a class="btn btn-primary" href="reports/overview.pdf" target="_blank" rel="noopener">Project Overview (PDF)</a>
+        <a class="btn btn-primary" href="reports/specpv.pdf" target="_blank" rel="noopener">Concept Spec (PDF)</a>
       </div>
     </div>
-    <div class="feature">
-      <span class="date-tag">Jun 2026 – Present</span>
-      <h3>AI FPGA Engineer: Benchmarking LLM-Generated VHDL</h3>
-      <p>The hdleval evaluation platform and a versioned VHDL benchmark suite. Released v1.0. (14 July 2026)</p>
-      <span class="kicker">Research Software, Benchmark and Preprint</span>
-      <p>> Can LLM-generated HDL be evaluated reliably without conflating compilation, synthesis, functional correctness and hardware feasibility?</p>
-       <ul style="list-style-type: square;">
-          <li>216 toolchain-backed evaluations</li>
-          <li>18 benchmark circuits</li>
-          <li>11 evaluation stages</li>
-          <li>54/54 positive-control recovery</li>
-          <li>95% Wilson intervals on every rate</li>
-          <li>89% test line coverage</li>
-        </ul>
-      <span class="kicker">Key Findings (to date)</span>
+        <div class="feature">
+      <span class="date-tag">Sept 2026 – Present</span>
+      <h3>Real-Time Road Condition Monitoring with On-Board Self-Learning Classifiers</h3>
+      <p>An Impact Acceleration Account project with Dr. Plamen Angelov (Lancaster University School of Computing and Communications).</p>
+      <span class="kicker">Edge AI, Computer Vision and Continual Learning</span>
+      <p>> Can a dashcam class embedded device grade road surface condition in real time, and stay reliable across different vehicles, roads and lighting without forgetting what it already learned?</p>
       <ul style="list-style-type: square;">
-        <li>The positive control scored 100% and three graded synthetic controls landed in their designed quality order (72.2%, 55.6%, 44.4%), with the overlap of adjacent intervals reported as the instrument's resolution limit.</li>
-        <li>All 69 failures attributed to a single pipeline stage: 57 genuine compiler rejections and 12 absent outputs.</li>
-        <li>Grading the same designs with static structure checks alone passes 83 to 100% of them, against a true 44 to 72%. Static-only evaluation materially overstates HDL correctness.</li>
+        <li>Road surface graded per frame on the five UK industry grades, from "free from defects" to "structurally impaired", plus a sixth grade for obstacles</li>
+        <li>Real-time anomaly screening with Recursive Density Estimation</li>
+        <li>Pre-trained foundation model fine-tuned on road images. The device only runs inference and scores each frame with a confidence value</li>
+        <li>Knowledge preserving continual learning: adapting to new roads, vehicles and lighting without catastrophic forgetting > learning done off-device and updates pushed back</li>
       </ul>
-      <p>Scope: the baseline validates the measurement instrument with a reference replay and seeded synthetic providers.</p>
-      <p>Experiment baseline-v1: 216 runs (4 providers × 18 circuits × 3 seeded trials), GHDL and Yosys required on every run, benchmark suite v1, reproduce with python reproduce.py or Docker</p>
+      <span class="kicker">Role: Embedded Deployment</span>
+      <ul style="list-style-type: square;">
+        <li>First on NVIDIA Jetson Nano then on target processor. Measuring frame rate, latency, memory and power.</li>
+      </ul>
       <div class="link-row">
-        <a class="btn btn-primary" href="reports/preprint.pdf" target="_blank" rel="noopener">Preprint (PDF)</a>
-        <a class="btn btn-ghost" href="https://www.kaggle.com/datasets/claraureche/llm-fpga-benchmark-vhdl-generation-and-verification" target="_blank" rel="noopener">Dataset Kaggle</a>
-        <a class="btn btn-ghost" href="https://github.com/urecheM/ai-fpga-engineer" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn btn-ghost" href="https://huggingface.co/datasets/urecheM/llm-fpga-benchmark" target="_blank" rel="noopener">Dataset HuggingFace</a>
+        <a class="btn btn-primary" href="reports/overview.pdf" target="_blank" rel="noopener">Project Overview (PDF)</a>
       </div>
     </div>
   </div>
