@@ -23,10 +23,12 @@
 html{scroll-behavior:smooth;background:var(--accent-soft)}
 body{font-family:'Rubik',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
 ::selection{background:var(--accent-ink);color:#fff}
-.copy-btn{margin-left:8px;padding:2px 10px;font-size:.8rem;font-weight:600;cursor:pointer;
-  border:1px solid var(--accent);border-radius:4px;background:#fff;color:var(--accent)}
-.copy-btn:hover{background:var(--accent);color:#fff}
-.pref{font-weight:300;color:#f875ab;font-size:.9em}
+.pref-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.pref{font-weight:300;color:#a8a8a8;font-size:.85rem}
+.copy-btn{padding:2px 10px;font-size:.78rem;font-weight:500;cursor:pointer;
+  border:1px solid #a8a8a8;border-radius:4px;background:#fff;color:#8c8c8c}
+.copy-btn:hover{border-color:#8c8c8c;color:#777}
+.copy-btn:active,.copy-btn.copied{background:#f2f2f2;border-color:#dcdcdc;color:#c4c4c4}
 h1,h2,h3{font-family:'Rubik',system-ui,sans-serif;line-height:1.2;font-weight:700}
 a{color:var(--accent)}
 a:hover{color:var(--accent-ink)}
@@ -94,6 +96,15 @@ section:last-of-type{border-bottom:none}
 #research .feature{background:#fff}
 #research .feature + .feature{margin-top:24px}
 .date-tag{display:block;margin-bottom:10px;color:#f2a7c9;font-size:.85rem;font-weight:600}
+details.feature summary{list-style:none;cursor:pointer;position:relative;padding-right:30px}
+details.feature summary::-webkit-details-marker{display:none}
+details.feature summary::after{content:"+";position:absolute;right:0;top:0;font-size:1.5rem;font-weight:700;line-height:1;color:var(--accent)}
+details.feature[open] summary::after{content:"−"}
+details.feature:not([open]){padding-top:22px;padding-bottom:22px}
+details.feature:not([open]) .date-tag{display:none}
+details.feature[open] .kw{display:none}
+details.feature[open] summary{margin-bottom:6px}
+.kw{display:block;margin-top:8px;color:#f2a7c9;font-size:.96rem;font-weight:700}
 .feature h3{font-size:1.5rem}
 .feature .subt{color:var(--muted);font-size:.95rem;margin:2px 0 14px}
 .feature .rq{font-family:'Source Serif 4',serif;font-size:1.08rem;font-style:italic;color:var(--ink);margin:0 0 20px}
@@ -245,11 +256,14 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
     <div class="sec-head">
       <h2>Current Projects</h2>
     </div>
-     <div class="feature">  
-      <span class="date-tag">Nov 2026 – Present</span>
-      <h3>Training-Free Early Warning and Identification of PV Thermal Faults on a Low-Power Edge Device</h3>
+    <details class="feature">
+      <summary>
+        <span class="date-tag">Nov 2026 – Present</span>
+        <h3>Training-Free Early Warning and Identification of PV Thermal Faults on a Low-Power Edge Device</h3>
+        <span class="kw">Embedded Vision, Infrared Thermography, Training-Free Incremental Learning, Fault Prognostics</span>
+      </summary>
       <p>ENGR6001 project supervised by Dr. Xiandong Ma. A low power condition monitoring system for photovoltaic modules, running on an NVIDIA Jetson Nano. Flags developing thermal faults, identifies established faults, and adds previously unknown/unseen fault classes without retraining the network.</p>
-      <span class="kicker">Embedded AI, Thermal Imaging and Condition Monitoring</span>
+      <span class="kicker">Embedded Vision, Infrared Thermography, Training-Free Incremental Learning, Fault Prognostics</span>
       <p>> Can a training-free, staged thermal analysis pipeline give useful early warning and reliable identification of developing PV faults (within the processing, memory and energy limits of a low power embedded device)?</p>
       <ul style="list-style-type: square;">
         <li>6 stage pipeline: module isolation, RDE density gate, frozen feature extractor (DINOv2 ViT-S/14), prototype classifier, health tracker and local class updating</li>
@@ -268,12 +282,39 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
       <div class="link-row">
         <a class="btn btn-primary" href="reports/specpv.pdf" target="_blank" rel="noopener">Concept Spec (PDF)</a>
       </div>
-    </div>
-        <div class="feature">
-      <span class="date-tag">Sept 2026 – Present</span>
-      <h3>Real-Time Road Condition Monitoring with On-Board Self-Learning Classifiers</h3>
+    </details>
+    <details class="feature">
+      <summary>
+        <span class="date-tag">Oct 2026 – Present</span>
+        <h3>Controlled Evaluation of Machine Translation Approaches under Data Constraints: An English-Romanian Study</h3>
+        <span class="kw">Machine Translation, Low-Resource NLP, Data Scaling, Controlled Evaluation</span>
+      </summary>
+      <p>Research project supervised by Professor Ruslan Mitkov. A controlled comparison of fine-tuned bilingual neural MT, pretrained multilingual MT and LLM-based translation for English-Romanian, run with progressively reduced parallel training data while the preprocessing, evaluation set and metrics stay fixed.</p>
+      <span class="kicker">Machine Translation, Low-Resource NLP, Data Scaling, Controlled Evaluation</span>
+      <p>> How does each translation approach respond as parallel training data decreases, and at what data volumes does their relative ranking change?</p>
+      <ul style="list-style-type: square;">
+        <li>Three systems in one pipeline: fine-tuned bilingual model (MarianMT opus-mt-en-ro), NLLB-200 (zero-shot and fine-tuned) and an open-weight LLM (zero-shot and few-shot prompting)</li>
+        <li>Nested training subsets drawn with fixed seeds (about 10k, 50k, 100k sentence pairs and the full corpus), each contained within the next larger subset</li>
+        <li>Common cleaning pipeline: deduplication, language identification and sentence-length and length-ratio filtering, with the effect of each stage on corpus size recorded</li>
+        <li>FLORES-200 as the held-out evaluation set, chosen because it is disjoint from common training corpora, which limits contamination in the prompted LLM condition</li>
+        <li>BLEU (sacreBLEU), chrF and COMET reported for every system, with paired bootstrap confidence intervals</li>
+      </ul>
+      <span class="kicker">Research Direction (work in progress)</span>
+      <ul style="list-style-type: square;">
+        <li>Corpus audit across OPUS and WMT16 English-Romanian data: size, domain, quality, provenance and licensing.</li>
+        <li>Validation of the evaluation harness against published WMT16 English-Romanian results before any experimental result is accepted.</li>
+        <li>Scaling analysis: quality against training-data volume per approach, relative data efficiency, and crossover points located with statistical support rather than inferred.</li>
+        <li>Extensions: error profiles under data scarcity (Romanian inflection, agreement and clitic doubling), inference cost and memory, and the effect of post-training quantisation.</li>
+      </ul>
+    </details>
+    <details class="feature">
+      <summary>
+        <span class="date-tag">Sept 2026 – Present</span>
+        <h3>Real-Time Road Condition Monitoring with On-Board Self-Learning Classifiers</h3>
+        <span class="kw">Embedded Deployment, Real-Time Computer Vision, Continual Learning, Anomaly Detection</span>
+      </summary>
       <p>An Impact Acceleration Account project with Dr. Plamen Angelov (Lancaster University School of Computing and Communications).</p>
-      <span class="kicker">Edge AI, Computer Vision and Continual Learning</span>
+      <span class="kicker">Embedded Deployment, Real-Time Computer Vision, Continual Learning, Anomaly Detection</span>
       <p>> Can a dashcam class embedded device grade road surface condition in real time, and stay reliable across different vehicles, roads and lighting without forgetting what it already learned?</p>
       <ul style="list-style-type: square;">
         <li>Road surface graded per frame on the five UK industry grades, from "free from defects" to "structurally impaired", plus a sixth grade for obstacles</li>
@@ -288,7 +329,7 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
       <div class="link-row">
         <a class="btn btn-primary" href="reports/overview.pdf" target="_blank" rel="noopener">Project Overview (PDF)</a>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -314,21 +355,15 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
     </div>
     <div class="outputs">
       <div class="output">
-        <span class="otype">Preprint</span>
-        <h3>AI FPGA Engineer: Benchmarking LLM-Generated VHDL</h3>
-        <p>Describes the benchmark suite, the toolchain-backed evaluation methodology and the baseline instrument-validation results. Also submitted to OpenReview.</p>
-        <div class="olinks"><a href="reports/AI_FPGA_Engineer.pdf" target="_blank" rel="noopener">PDF</a><a href="https://github.com/urecheM/ai-fpga-engineer" target="_blank" rel="noopener">Code</a></div>
-      </div>
-      <div class="output">
         <span class="otype">Dataset</span>
         <h3>LLM FPGA Benchmark: VHDL Generation and Verification</h3>
-        <p>18 benchmark circuits with prompts, requirements, entity interfaces, verification properties and verified VHDL-2008 reference implementations. Awarded a Kaggle bronze medal ^_^</p>
+        <p>18 benchmark circuits with prompts, requirements, entity interfaces, verification properties and verified VHDL-2008 reference implementations. Kaggle bronze medal</p>
         <div class="olinks"><a href="https://www.kaggle.com/datasets/claraureche/llm-fpga-benchmark-vhdl-generation-and-verification" target="_blank" rel="noopener">Kaggle</a><a href="https://huggingface.co/datasets/urecheM/llm-fpga-benchmark" target="_blank" rel="noopener">Hugging Face</a></div>
       </div>
       <div class="output">
         <span class="otype">Software/Code</span>
         <h3>hdleval and AI FPGA Engineer</h3>
-        <p>Evaluation harness, toolchain adapters, metric engines and registry-driven artifact generation, with Docker and dev-container environments. Releases: v1.0 Benchmarking (a very rough one at that).</p>
+        <p>Evaluation harness, toolchain adapters, metric engines and registry-driven artifact generation, with Docker and dev-container environments. Releases: v1.0 Benchmarking.</p>
         <div class="olinks"><a href="https://github.com/urecheM/ai-fpga-engineer" target="_blank" rel="noopener">GitHub Repo</a></div>
       </div>
       <div class="output">
@@ -417,8 +452,9 @@ pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;paddi
     </div>
     <p>Interested in FPGA systems, hardware design automation, AI-assisted EDA and reproducible hardware research. I welcome conversations about research projects and graduate study.</p>
     <ul>
-      <li><a href="mailto:urecheclara24@gmail.com">urecheclara24@gmail.com</a> <span class="pref">(preferred)</span>
-        <button class="copy-btn" data-copy="urecheclara24@gmail.com">Copy</button></li>
+      <li><a href="mailto:urecheclara24@gmail.com">urecheclara24@gmail.com</a>
+        <div class="pref-row"><span class="pref">(preferred)</span>
+        <button class="copy-btn" data-copy="urecheclara24@gmail.com">Copy</button></div></li>
       <li><a href="mailto:ureche@lancaster.ac.uk">ureche@lancaster.ac.uk</a></li>
       <li><a href="https://github.com/urecheM" target="_blank" rel="noopener">GitHub</a></li>
       <li><a href="https://linkedin.com/in/ureche" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -588,36 +624,6 @@ const SVG_HDL_ARCH = `
 <text class="hatv" x="90" y="384">reproduce.py regenerates every artifact from the registry; no result is typed by hand</text>
 </svg>`;
 
-const SVG_HDL_PIPE = `
-<svg viewBox="0 0 760 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eleven-stage evaluation flow diagram">
-<style>
- .hpn{fill:#5A606B;font-size:10px;font-weight:700;text-anchor:middle;letter-spacing:.08em}
- .hptt{fill:#000000;font-size:13px;font-weight:700;text-anchor:middle}
- .hptv{fill:#5A606B;font-size:10px;text-anchor:middle}
- .hpfl{stroke:#5A606B;stroke-width:1.2}
-</style>
-<text class="hpn" x="63" y="28">01</text><text class="hptt" x="63" y="48">load spec</text><text class="hptv" x="63" y="64">YAML benchmark</text>
-<line class="hpfl" x1="119" y1="43" x2="134" y2="43"/>
-<text class="hpn" x="190" y="28">02</text><text class="hptt" x="190" y="48">build prompt</text><text class="hptv" x="190" y="64">strategy plugin</text>
-<line class="hpfl" x1="246" y1="43" x2="261" y2="43"/>
-<text class="hpn" x="317" y="28">03</text><text class="hptt" x="317" y="48">infer</text><text class="hptv" x="317" y="64">ModelProvider</text>
-<line class="hpfl" x1="373" y1="43" x2="388" y2="43"/>
-<text class="hpn" x="444" y="28">04</text><text class="hptt" x="444" y="48">parse</text><text class="hptv" x="444" y="64">entity extraction</text>
-<line class="hpfl" x1="500" y1="43" x2="515" y2="43"/>
-<text class="hpn" x="571" y="28">05</text><text class="hptt" x="571" y="48">compile</text><text class="hptv" x="571" y="64">GHDL --std=08</text>
-<line class="hpfl" x1="627" y1="43" x2="642" y2="43"/>
-<text class="hpn" x="698" y="28">06</text><text class="hptt" x="698" y="48">synthesize</text><text class="hptv" x="698" y="64">Yosys netlist</text>
-<text class="hpn" x="126.5" y="108">07</text><text class="hptt" x="126.5" y="128">simulate</text><text class="hptv" x="126.5" y="144">oracle vectors</text>
-<line class="hpfl" x1="182.5" y1="123" x2="197.5" y2="123"/>
-<text class="hpn" x="253.5" y="108">08</text><text class="hptt" x="253.5" y="128">metrics</text><text class="hptv" x="253.5" y="144">4 metric levels</text>
-<line class="hpfl" x1="309.5" y1="123" x2="324.5" y2="123"/>
-<text class="hpn" x="380.5" y="108">09</text><text class="hptt" x="380.5" y="128">properties</text><text class="hptv" x="380.5" y="144">named invariants</text>
-<line class="hpfl" x1="436.5" y1="123" x2="451.5" y2="123"/>
-<text class="hpn" x="507.5" y="108">10</text><text class="hptt" x="507.5" y="128">classify</text><text class="hptv" x="507.5" y="144">9-class taxonomy</text>
-<line class="hpfl" x1="563.5" y1="123" x2="578.5" y2="123"/>
-<text class="hpn" x="634.5" y="108">11</text><text class="hptt" x="634.5" y="128">record</text><text class="hptv" x="634.5" y="144">SQLite registry</text>
-</svg>`;
-
 const SVG_HDL_RESULTS = `
 <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace" role="img" aria-label="Pass rate bar chart with confidence intervals">
 <style>
@@ -670,10 +676,10 @@ const projects = [
   ["Motivation","HDL must compile under strict language semantics, synthesise to a realisable netlist and simulate correctly within resource budget. Prior benchmarks for LLM-generated HDL [1][2][3] focus mainly on Verilog and on functional pass rates. This work targets VHDL-2008 [4] and separates syntactic validity, compilability, functional correctness and hardware realisability through an evaluation pipeline built on open-source tools [5][6], so that every reported number can be regenerated from a recorded registry."],
   ["Progress",`<ol><li>Benchmark: A versioned 18-circuit VHDL benchmark released as pure data, with verified reference implementations.</li><li>Evaluation methodology: A fixed, toolchain-backed 11-stage pipeline applied identically to every (model, prompt, benchmark, trial) tuple.</li><li>Verification methodology: Positive and graded negative controls, mutation testing [10] and bounded model checking used to test the evaluator itself.</li><li>Reproducibility infrastructure: Registry-driven artifact generation, full per-run provenance, and containerised execution.</li><li>Empirical finding: Static-only evaluation materially overestimates HDL correctness (83 to 100% apparent pass rate against a true 44 to 72%).</li></ol>`],
   ["System Architecture","The platform is strictly layered: typed YAML configs, a ModelProvider inference interface (reference, synthetic or API-backed), pluggable prompt strats, pure-data benchmark suite, GHDL and Yosys toolchain adapters, metric engines, evaluation harness, an append-only SQLite registry, and generated leaderboards and reports. The two most consequential architecture decisions: inference is decoupled from evaluation (no code path allows model-specific grading), benchmarks are pure data (suite is releasable and citable on its own)."],
-  ["Evaluation Pipeline",`<figure class="fig">${SVG_HDL_PIPE}<figcaption>Fig. 2: 11-stage procedure run for every (model, prompt, benchmark, trial) tuple. Metric levels: functional (compile, synth, sim, properties), structural (latch risk, hierarchy, fan-out, FSM states), resource (cell counts, estimated Fmax), process (latency, tokens, retries). Each failure receives exactly one of nine canonical classes, assigned by the first failing stage, so a simulation failure necessarily compiled and synthesised.</figcaption></figure>`],
+  ["Evaluation Pipeline",`<p>Every (model, prompt, benchmark, trial) tuple passes through the same 11 stages in a fixed order:</p><ol><li><b>Load spec:</b> read the YAML benchmark definition.</li><li><b>Build prompt:</b> render the prompt through the selected strategy plugin.</li><li><b>Infer:</b> obtain a candidate design from the ModelProvider.</li><li><b>Parse:</b> extract the VHDL entity and architecture from the response.</li><li><b>Compile:</b> analyse with GHDL (VHDL-2008).</li><li><b>Synthesise:</b> produce a gate-level netlist with Yosys.</li><li><b>Simulate:</b> run the design against oracle test vectors.</li><li><b>Metrics:</b> compute the four metric levels.</li><li><b>Properties:</b> check the named invariants.</li><li><b>Classify:</b> assign one of nine canonical failure classes.</li><li><b>Record:</b> write the run and its provenance to the SQLite registry.</li></ol><p>The four metric levels are functional (compile, synthesis, simulation, properties), structural (latch risk, hierarchy, fan-out, FSM states), resource (cell counts, estimated Fmax) and process (latency, tokens, retries). The failure class is set by the first stage a candidate fails, so a design that fails simulation has necessarily compiled and synthesised.</p>`],
   ["Benchmark Suite",`<div class="tscroll"><table class="tbl"><tr><th>Category</th><th>#</th><th>Circuits</th></tr><tr><td>Arithmetic</td><td>4</td><td>8-bit ripple-carry adder, 8-bit ALU (5 ops), magnitude comparator, 8x8 multiplier</td></tr><tr><td>Communication</td><td>3</td><td>UART TX (8N1), SPI master (mode 0), I2C bit-level controller</td></tr><tr><td>Memory</td><td>3</td><td>synchronous FIFO (depth 16), 32x32 register file (2R1W), 256x8 RAM</td></tr><tr><td>FSM</td><td>2</td><td>1011 sequence detector (overlapping), traffic-light controller</td></tr><tr><td>DSP</td><td>2</td><td>4-tap FIR filter, moving-average filter (window 4)</td></tr><tr><td>Processor</td><td>2</td><td>ALU control decoder, 2-bit saturating branch predictor</td></tr><tr><td>Control</td><td>2</td><td>switch debouncer, PWM generator (8-bit duty)</td></tr></table></div><p class="code-cap">Each benchmark contains- prompt, functional requirements, expected entity interface, verification properties and a verified VHDL-2008 reference implementation. Difficulty is a fixed weighted sum over 7 complexity dimensions (tiers: 1 trivial, 8 easy, 6 moderate, 3 hard) (it is a property of the task and is never fitted to any model)</p>`],
   ["Experimental design",["baseline-v1: 4 providers × 18 circuits × 3 seeded trials = 216 runs, with GHDL and Yosys hard-required (ghdl=yes,yosys=yes recorded per run).","reference-golden replays the verified reference (positive control that must score 100%)","synthetic-high, synthetic-mid, synthetic-low apply seeded fault injection (dropped assignments, truncation, absent output) (graded negative controls of known quality order)","Statistics: every rate carries a 95% Wilson interval [7]; paired comparisons use McNemar tests [8]; continuous deltas use bootstrap resampling [9].","Provenance: each run records commit, environment fingerprint, seeds, inference configuration and retry history."]],
-  ["Results",`<p>Source: experiment baseline-v1, all runs, GHDL + Yosys required on each.</p><div class="tscroll"><table class="tbl"><tr><th>Provider</th><th>Compile success</th><th>Simulation success</th><th>95% CI</th><th>Failures (compile, no code)</th></tr><tr><td>reference-golden</td><td><b>100%</b></td><td><b>100%</b></td><td>[0.934, 1.000]</td><td>0, 0</td></tr><tr><td>synthetic-high</td><td>72.2%</td><td>72.2%</td><td>[0.591, 0.824]</td><td>15, 0</td></tr><tr><td>synthetic-mid</td><td>55.6%</td><td>55.6%</td><td>[0.424, 0.680]</td><td>21, 3</td></tr><tr><td>synthetic-low</td><td>44.4%</td><td>44.4%</td><td>[0.320, 0.576]</td><td>21, 9</td></tr></table></div><figure class="fig">${SVG_HDL_RESULTS}<figcaption>Fig. 3: Instrument validation. The positive control scores exactly 54/54, the graded controls land in their designed order, and adjacent intervals overlap.</figcaption></figure>`],
+  ["Results",`<p>Source: experiment baseline-v1, all runs, GHDL + Yosys required on each.</p><div class="tscroll"><table class="tbl"><tr><th>Provider</th><th>Compile success</th><th>Simulation success</th><th>95% CI</th><th>Failures (compile, no code)</th></tr><tr><td>reference-golden</td><td><b>100%</b></td><td><b>100%</b></td><td>[0.934, 1.000]</td><td>0, 0</td></tr><tr><td>synthetic-high</td><td>72.2%</td><td>72.2%</td><td>[0.591, 0.824]</td><td>15, 0</td></tr><tr><td>synthetic-mid</td><td>55.6%</td><td>55.6%</td><td>[0.424, 0.680]</td><td>21, 3</td></tr><tr><td>synthetic-low</td><td>44.4%</td><td>44.4%</td><td>[0.320, 0.576]</td><td>21, 9</td></tr></table></div><figure class="fig">${SVG_HDL_RESULTS}<figcaption>Fig. 2: Instrument validation. The positive control scores exactly 54/54, the graded controls land in their designed order, and adjacent intervals overlap.</figcaption></figure>`],
   ["Error Analysis","All 69 failures fall into two classes: 57 real GHDL rejections (compilation_error) and 12 absent outputs (no_code_generated), with absent outputs growing as fidelity drops (0 then 3 then 9). Re-grading the same designs with static structure checks only passes 83 to 100% of them, compared to the 44 to 72%. !! Static-only evaluation overstates correctness ! significantly! Category breakdowns: synthetic-high scores 100% on arithmetic, communication and FSM tasks but 0% on memory, while synthetic-mid scores 0% on control and DSP but 100% on FSM and processor tasks."],
   ["Verifying the Evaluator","A seeded stuck-carry bug that passes model-level checks must make GHDL simulation fail. An 8-class mutation campaign records which stage catches each defect class, and the ones that go through are reported. SymbiYosys bounded model checking (depth 24) runs on emitted RTL and is recorded as 'BMC pass (depth N)'. Only place-and-route numbers (nextpnr on iCE40) count as timing measurements- estimator's error against them is published."],
   ["Limitations",["18-circuit suite limits task diversity. Hierarchical and expert-tier designs not yet included.","With n=54 per provider, adjacent intervals overlap -> limits statistical resolution between neighbouring quality levels.","The benchmark currently covers VHDL-2008 only.","Resource and timing metrics depend on toolchain and target device (iCE40 for place-and-route).","Bounded model checking establishes properties only to the stated depth."]],
@@ -1211,7 +1217,7 @@ void loop() {
 ];
 
 const GROUP_LABEL = {featured:"My Featured", selected:"Selected Technical Project", design:"Engineering Design", wip:"In Progress...."};
-const GROUP_BACK = {featured:"#research", selected:"#projects", design:"#projects", wip:"#projects"};
+const GROUP_BACK = {featured:"#projects", selected:"#projects", design:"#projects", wip:"#projects"};
 const BASE_TITLE = document.title;
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
@@ -1245,7 +1251,7 @@ function cardHTML(p){
   </a>`;
 }
 ["selected","design","wip"].forEach(g=>{
-  document.getElementById("list-"+g).innerHTML = projects.filter(p=>p.group===g).map(cardHTML).join("");
+  document.getElementById("list-"+g).innerHTML = projects.filter(p=>p.group===g || (g==="selected" && p.group==="featured")).map(cardHTML).join("");
 });
 
 /* project pages */
@@ -1266,7 +1272,7 @@ function renderDetail(p){
   const fig = p.svg ? `<figure class="fig">${p.svg}<figcaption>${p.svgcap ?? ""}</figcaption></figure>` : "";
   const adv = (p.adv && p.adv.length) ? `<h2>Technical details</h2>${renderSections(p.adv)}` : "";
   detail.innerHTML = `<article class="doc">
-    <a class="crumb" href="${GROUP_BACK[p.group]}">← Back to ${p.group==="featured" ? "research" : "all projects"}</a>
+    <a class="crumb" href="${GROUP_BACK[p.group]}">← Back to all projects</a>
     <h1 tabindex="-1">${p.title}</h1>
     <span class="kicker">${GROUP_LABEL[p.group]}</span>
     <p class="lead">${p.summary}</p>
@@ -1308,7 +1314,8 @@ document.querySelectorAll(".copy-btn").forEach(btn=>{
   btn.addEventListener("click",()=>{
     navigator.clipboard.writeText(btn.dataset.copy).then(()=>{
       btn.textContent="Copied that.over.";
-      setTimeout(()=>btn.textContent="Copy",1500);
+      btn.classList.add("copied");
+      setTimeout(()=>{btn.textContent="Copy";btn.classList.remove("copied");},1500);
     });
   });
 });
